@@ -1,0 +1,12 @@
+/* Estilos específicos para el formulario de cuenta */
+.card {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+.btn {
+  min-width: 120px;
+}

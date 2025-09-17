@@ -1,0 +1,17 @@
+/* Estilos específicos para la vista de cuenta */
+.table-responsive {
+  margin-top: 20px;
+}
+
+.table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+.alert {
+  margin-top: 20px;
+}
+
+.input-group {
+  max-width: 400px;
+}

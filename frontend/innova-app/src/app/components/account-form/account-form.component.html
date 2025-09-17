@@ -1,0 +1,61 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header bg-primary text-white">
+      <h3>Crear Cuenta</h3>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="accountForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="id" class="form-label">ID de Cuenta *</label>
+          <input type="number" class="form-control" id="id" formControlName="id"
+            [class.is-invalid]="accountForm.get('id')?.invalid && accountForm.get('id')?.touched">
+          <div class="invalid-feedback" *ngIf="accountForm.get('id')?.invalid && accountForm.get('id')?.touched">
+            ID es requerido y debe ser mayor a 0
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="available_limit" class="form-label">Límite Disponible *</label>
+          <input type="number" class="form-control" id="available_limit" formControlName="available_limit"
+            [class.is-invalid]="accountForm.get('available_limit')?.invalid && accountForm.get('available_limit')?.touched">
+          <div class="invalid-feedback"
+            *ngIf="accountForm.get('available_limit')?.invalid && accountForm.get('available_limit')?.touched">
+            Límite disponible es requerido y debe ser mayor o igual a 0
+          </div>
+        </div>
+
+        <div class="mb-3 form-check">
+          <input type="checkbox" class="form-check-input" id="card_active" formControlName="card_active">
+          <label class="form-check-label" for="card_active">Tarjeta Activa</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="accountForm.invalid">
+          Crear Cuenta
+        </button>
+        
+      </form>
+
+      <div *ngIf="response" class="mt-4">
+        <div class="card" [class.bg-success]="response.violations.length === 0"
+          [class.bg-danger]="response.violations.length > 0">
+          <div class="card-header text-white">
+            <h4>Respuesta</h4>
+          </div>
+          <div class="card-body">
+            <div *ngIf="response.account">
+              <p><strong>ID:</strong> {{ response.account.id }}</p>
+              <p><strong>Tarjeta Activa:</strong> {{ response.account.card_active ? 'Sí' : 'No' }}</p>
+              <p><strong>Límite Disponible:</strong> {{ response.account.available_limit | currency }}</p>
+            </div>
+            <div *ngIf="response.violations.length > 0">
+              <h5>Violaciones:</h5>
+              <ul>
+                <li *ngFor="let violation of response.violations">{{ violation }}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

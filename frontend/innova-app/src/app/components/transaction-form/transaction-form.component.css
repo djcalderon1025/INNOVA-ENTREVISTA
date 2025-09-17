@@ -1,0 +1,19 @@
+/* Estilos específicos para el formulario de transacción */
+.card {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  font-weight: 500;
+}
+
+.btn {
+  min-width: 120px;
+  background-color: #17a2b8;
+  border-color: #17a2b8;
+}
+
+.btn:hover {
+  background-color: #138496;
+  border-color: #117a8b;
+}

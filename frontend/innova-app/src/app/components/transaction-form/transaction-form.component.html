@@ -1,0 +1,68 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header bg-info text-white">
+      <h3>Autorizar Transacción</h3>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="transactionForm" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="id" class="form-label">ID de Cuenta *</label>
+          <input type="number" class="form-control" id="id" formControlName="id"
+                 [class.is-invalid]="transactionForm.get('id')?.invalid && transactionForm.get('id')?.touched">
+          <div class="invalid-feedback" *ngIf="transactionForm.get('id')?.invalid && transactionForm.get('id')?.touched">
+            ID de cuenta es requerido
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="merchant" class="form-label">Comerciante *</label>
+          <input type="text" class="form-control" id="merchant" formControlName="merchant"
+                 [class.is-invalid]="transactionForm.get('merchant')?.invalid && transactionForm.get('merchant')?.touched">
+          <div class="invalid-feedback" *ngIf="transactionForm.get('merchant')?.invalid && transactionForm.get('merchant')?.touched">
+            Comerciante es requerido
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="amount" class="form-label">Monto *</label>
+          <input type="number" class="form-control" id="amount" formControlName="amount"
+                 [class.is-invalid]="transactionForm.get('amount')?.invalid && transactionForm.get('amount')?.touched">
+          <div class="invalid-feedback" *ngIf="transactionForm.get('amount')?.invalid && transactionForm.get('amount')?.touched">
+            Monto es requerido y debe ser mayor a 0
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="time" class="form-label">Fecha y Hora</label>
+          <input type="datetime-local" class="form-control" id="time" formControlName="time">
+        </div>
+
+        <button type="submit" class="btn btn-info text-white" [disabled]="transactionForm.invalid">
+          Autorizar Transacción
+        </button>
+      </form>
+
+      <div *ngIf="response" class="mt-4">
+        <div class="card" [class.bg-success]="response.violations.length === 0" 
+                         [class.bg-danger]="response.violations.length > 0">
+          <div class="card-header text-white">
+            <h4>Respuesta</h4>
+          </div>
+          <div class="card-body">
+            <div *ngIf="response.account">
+              <p><strong>ID:</strong> {{ response.account.id }}</p>
+              <p><strong>Tarjeta Activa:</strong> {{ response.account.card_active ? 'Sí' : 'No' }}</p>
+              <p><strong>Límite Disponible:</strong> {{ response.account.available_limit | currency }}</p>
+            </div>
+            <div *ngIf="response.violations.length > 0">
+              <h5>Violaciones:</h5>
+              <ul>
+                <li *ngFor="let violation of response.violations">{{ violation }}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

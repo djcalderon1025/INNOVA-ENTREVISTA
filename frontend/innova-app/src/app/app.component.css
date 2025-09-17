@@ -1,0 +1,25 @@
+/* Estilos generales de la aplicación */
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.nav-link {
+  font-size: 1.1rem;
+  margin-right: 15px;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #f8f9fa !important;
+}
+
+.nav-link.active {
+  color: #ffc107 !important;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1200px;
+  padding: 20px;
+}
